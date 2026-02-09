@@ -6,7 +6,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { Container, Row, Col, Card, Button } from 'react-bootstrap';
+import { Container, Row, Col, Card } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import catalogoService from '../services/catalogoService';
 import ProductCard from '../components/ProductCard';
@@ -49,35 +49,61 @@ const HomePage = () => {
                 Encuentra los mejores productos al mejor precio. Compra de forma segura y recibe en tu hogar.
               </p>
               <div className="d-flex gap-3 mb-3">
-                <Button 
-                  variant="light" 
-                  size="lg" 
-                  onClick={() => navigate('/catalogo')}
+                <Link 
+                  to="/catalogo"
                   style={{ 
+                    display: 'inline-block',
+                    backgroundColor: 'white',
+                    color: '#1f2937',
                     borderRadius: '0.75rem',
                     padding: '0.875rem 2rem',
                     fontWeight: '600',
-                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
+                    textDecoration: 'none',
+                    fontSize: '1.125rem',
+                    transition: 'all 0.3s ease',
+                    cursor: 'pointer'
+                  }}
+                  onMouseOver={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                    e.currentTarget.style.boxShadow = '0 6px 20px rgba(0,0,0,0.3)';
+                  }}
+                  onMouseOut={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
                   }}
                 >
                   <i className="bi bi-grid me-2"></i>
                   Ver Catálogo
-                </Button>
+                </Link>
                 {!isAuthenticated && (
-                  <Button 
-                    variant="outline-light" 
-                    size="lg"
-                    onClick={() => navigate('/register')}
+                  <Link 
+                    to="/register"
                     style={{ 
+                      display: 'inline-block',
+                      backgroundColor: 'transparent',
+                      color: 'white',
+                      border: '2px solid white',
                       borderRadius: '0.75rem',
                       padding: '0.875rem 2rem',
                       fontWeight: '600',
-                      borderWidth: '2px'
+                      textDecoration: 'none',
+                      fontSize: '1.125rem',
+                      transition: 'all 0.3s ease',
+                      cursor: 'pointer'
+                    }}
+                    onMouseOver={(e) => {
+                      e.currentTarget.style.backgroundColor = 'white';
+                      e.currentTarget.style.color = '#667eea';
+                    }}
+                    onMouseOut={(e) => {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                      e.currentTarget.style.color = 'white';
                     }}
                   >
                     <i className="bi bi-person-plus me-2"></i>
                     Registrarse
-                  </Button>
+                  </Link>
                 )}
               </div>
             </Col>
@@ -183,20 +209,33 @@ const HomePage = () => {
           )}
           
           <div className="text-center mt-5">
-            <Button 
-              variant="primary" 
-              size="lg"
-              onClick={() => navigate('/catalogo')}
+            <Link 
+              to="/catalogo"
               style={{
+                display: 'inline-block',
+                background: 'linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)',
+                color: 'white',
                 borderRadius: '0.75rem',
                 padding: '0.875rem 2.5rem',
                 fontWeight: '600',
-                boxShadow: '0 10px 30px rgba(79, 70, 229, 0.3)'
+                boxShadow: '0 10px 30px rgba(79, 70, 229, 0.3)',
+                textDecoration: 'none',
+                fontSize: '1.125rem',
+                transition: 'all 0.3s ease',
+                cursor: 'pointer'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 15px 35px rgba(79, 70, 229, 0.4)';
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 10px 30px rgba(79, 70, 229, 0.3)';
               }}
             >
               Ver Todos los Productos
               <i className="bi bi-arrow-right ms-2"></i>
-            </Button>
+            </Link>
           </div>
         </div>
 
@@ -220,19 +259,32 @@ const HomePage = () => {
               <p className="text-muted mb-4 lead">
                 Crea tu cuenta gratis y empieza a comprar hoy mismo
               </p>
-              <Button 
-                variant="primary" 
-                size="lg"
-                onClick={() => navigate('/register')}
+              <Link 
+                to="/register"
                 style={{
+                  display: 'inline-block',
+                  background: 'linear-gradient(135deg, #4f46e5 0%, #4338ca 100%)',
+                  color: 'white',
                   borderRadius: '0.75rem',
                   padding: '0.875rem 2.5rem',
-                  fontWeight: '600'
+                  fontWeight: '600',
+                  textDecoration: 'none',
+                  fontSize: '1.125rem',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 10px 25px rgba(79, 70, 229, 0.4)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}
               >
                 <i className="bi bi-person-plus me-2"></i>
                 Crear Cuenta Gratis
-              </Button>
+              </Link>
             </Card.Body>
           </Card>
         )}
