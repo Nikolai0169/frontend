@@ -2,6 +2,64 @@
   text-align: center;
 }
 
+/* Optimizaciones de rendimiento */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Desactivar transiciones en tablas grandes */
+.table {
+  will-change: auto;
+  transform: translateZ(0);
+}
+
+.table tbody tr {
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimizar imágenes */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: auto;
+}
+
+/* Evitar reflows en imágenes de tabla */
+.table img {
+  display: block;
+  pointer-events: none;
+}
+
+/* Desactivar hover transitions en tablas para mejor rendimiento */
+.table-hover tbody tr:hover,
+.table tbody tr:hover {
+  background-color: inherit !important;
+  transition: none !important;
+}
+
+/* Forzar aceleración de hardware */
+.card, .table {
+  transform: translate3d(0, 0, 0);
+  will-change: contents;
+}
+
+/* Desactivar todas las animaciones en la tabla */
+.table * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Optimizar rendering de filas */
+.table tbody tr {
+  contain: layout style;
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;

@@ -1,70 +1,168 @@
-# Getting Started with Create React App
+# 🎨 E-commerce Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend para sistema de E-commerce construido con React, Bootstrap y Axios.
 
-## Available Scripts
+## 🚀 Tecnologías
 
-In the project directory, you can run:
+- **React** - Librería para construir interfaces de usuario
+- **React Router** - Navegación entre páginas
+- **Bootstrap** - Framework CSS para estilos
+- **React Bootstrap** - Componentes de Bootstrap para React
+- **Axios** - Cliente HTTP para consumir APIs
 
-### `npm start`
+## 📋 Requisitos Previos
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [Node.js](https://nodejs.org/) (v14 o superior)
+- Backend corriendo en `http://localhost:5000`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ⚙️ Instalación
 
-### `npm test`
+Las dependencias ya están instaladas. Si necesitas reinstalarlas:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+```
 
-### `npm run build`
+## 🎯 Ejecutar la Aplicación
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Modo desarrollo
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+La aplicación se abrirá automáticamente en [http://localhost:3000](http://localhost:3000)
 
-### `npm run eject`
+### Build para producción
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm run build
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Esto creará una carpeta `build/` con los archivos optimizados para producción.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📁 Estructura del Proyecto
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+frontend/
+│
+├── public/              # Archivos públicos (index.html, favicon, etc)
+│
+├── src/                 # Código fuente
+│   ├── components/      # Componentes reutilizables
+│   ├── pages/           # Páginas de la aplicación
+│   ├── context/         # Context API (estado global)
+│   ├── services/        # Servicios para consumir APIs
+│   │   └── api.js       # Configuración de Axios
+│   ├── utils/           # Funciones utilitarias
+│   ├── App.js           # Componente principal
+│   ├── App.css          # Estilos del componente principal
+│   └── index.js         # Punto de entrada de React
+│
+├── .env                 # Variables de entorno
+├── package.json         # Dependencias y scripts
+└── README.md            # Este archivo
+```
 
-## Learn More
+## 🔧 Configuración
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Variables de Entorno (.env)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+REACT_APP_NAME=E-commerce SENA
+REACT_APP_VERSION=1.0.0
+```
 
-### Code Splitting
+**⚠️ Importante:** Las variables de entorno en React deben empezar con `REACT_APP_`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🌐 Páginas de la Aplicación
 
-### Analyzing the Bundle Size
+### Públicas (Sin autenticación)
+- `/` - Página principal (catálogo de productos)
+- `/login` - Inicio de sesión
+- `/register` - Registro de usuarios
+- `/producto/:id` - Detalle de producto
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Cliente (Requiere autenticación)
+- `/perfil` - Perfil de usuario
+- `/carrito` - Carrito de compras
+- `/checkout` - Proceso de pago
+- `/mis-pedidos` - Historial de pedidos
 
-### Making a Progressive Web App
+### Administrador (Requiere rol admin)
+- `/admin` - Dashboard de administrador
+- `/admin/categorias` - Gestión de categorías
+- `/admin/subcategorias` - Gestión de subcategorías
+- `/admin/productos` - Gestión de productos
+- `/admin/clientes` - Gestión de clientes
+- `/admin/pedidos` - Gestión de pedidos
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📦 Scripts Disponibles
 
-### Advanced Configuration
+- `npm start` - Inicia el servidor de desarrollo
+- `npm run build` - Crea el build de producción
+- `npm test` - Ejecuta los tests
+- `npm run eject` - Expone la configuración (⚠️ irreversible)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🎨 Componentes de Bootstrap Utilizados
 
-### Deployment
+- `Container` - Contenedor responsivo
+- `Row` / `Col` - Sistema de grid
+- `Navbar` - Barra de navegación
+- `Card` - Tarjetas de contenido
+- `Button` - Botones
+- `Form` - Formularios
+- `Modal` - Ventanas modales
+- `Alert` - Mensajes de alerta
+- `Table` - Tablas de datos
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 🔐 Autenticación
 
-### `npm run build` fails to minify
+La autenticación se maneja con:
+- **JWT (JSON Web Tokens)** almacenados en `localStorage`
+- **Context API** para el estado global del usuario
+- **Interceptors de Axios** para agregar el token automáticamente
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🛠️ Solución de Problemas
+
+### Error: No se puede conectar con el backend
+
+- ✅ Verifica que el backend esté corriendo en `http://localhost:5000`
+- ✅ Revisa la variable `REACT_APP_API_URL` en el archivo `.env`
+- ✅ Verifica que CORS esté habilitado en el backend
+
+### Error: Las imágenes no se muestran
+
+- ✅ Verifica que las imágenes existan en `backend/uploads/`
+- ✅ Verifica la URL de las imágenes: `http://localhost:5000/uploads/imagen.jpg`
+
+### La aplicación no recarga automáticamente
+
+- Reinicia el servidor: Ctrl+C y luego `npm start`
+- Verifica que `nodemon` esté funcionando correctamente
+
+## 📝 Notas Importantes
+
+- Siempre inicia el **backend primero** antes de iniciar el frontend
+- Las variables de entorno solo se cargan al iniciar la aplicación
+- Si cambias `.env`, debes reiniciar el servidor con `npm start`
+- El puerto por defecto es 3000, puede cambiar si está ocupado
+
+## 🔄 Próximos Pasos
+
+- [ ] Crear contexto de autenticación (Fase 8)
+- [ ] Crear páginas de login y registro (Fase 8)
+- [ ] Crear panel de administrador (Fase 9)
+- [ ] Crear panel de cliente (Fase 10)
+- [ ] Integrar con el backend (Fase 11)
+
+## 📧 Soporte
+
+Para dudas o problemas, contacta al instructor.
+
+---
+
+**Desarrollado para:** SENA - Articulación 3206404  
+**Fecha:** Febrero 2026
+
