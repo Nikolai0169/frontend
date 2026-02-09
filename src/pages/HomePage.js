@@ -38,29 +38,47 @@ const HomePage = () => {
   return (
     <>
       {/* Hero Section */}
-      <div className="bg-primary text-white py-5">
+      <div className="hero-section text-white py-5" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
         <Container>
-          <Row className="align-items-center">
-            <Col md={6}>
-              <h1 className="display-4 fw-bold mb-4">
+          <Row className="align-items-center py-4">
+            <Col md={6} className="fade-in">
+              <h1 className="display-3 fw-bold mb-4" style={{ lineHeight: '1.2' }}>
                 Bienvenido a E-Commerce
               </h1>
-              <p className="lead mb-4">
+              <p className="lead mb-4" style={{ fontSize: '1.25rem', opacity: '0.95' }}>
                 Encuentra los mejores productos al mejor precio. Compra de forma segura y recibe en tu hogar.
               </p>
-              <Link to="/catalogo" className="btn btn-light btn-lg me-3">
-                <i className="bi bi-grid me-2"></i>
-                Ver Catálogo
-              </Link>
-              {!isAuthenticated && (
-                <Link to="/register" className="btn btn-outline-light btn-lg">
-                  <i className="bi bi-person-plus me-2"></i>
-                  Registrarse
+              <div className="d-flex gap-3 mb-3">
+                <Link to="/catalogo" className="btn btn-light btn-lg" style={{ 
+                  borderRadius: '0.75rem',
+                  padding: '0.875rem 2rem',
+                  fontWeight: '600',
+                  boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                }}>
+                  <i className="bi bi-grid me-2"></i>
+                  Ver Catálogo
                 </Link>
-              )}
+                {!isAuthenticated && (
+                  <Link to="/register" className="btn btn-outline-light btn-lg" style={{ 
+                    borderRadius: '0.75rem',
+                    padding: '0.875rem 2rem',
+                    fontWeight: '600',
+                    borderWidth: '2px'
+                  }}>
+                    <i className="bi bi-person-plus me-2"></i>
+                    Registrarse
+                  </Link>
+                )}
+              </div>
             </Col>
             <Col md={6} className="text-center">
-              <i className="bi bi-shop display-1" style={{ fontSize: '10rem' }}></i>
+              <div style={{ 
+                fontSize: '12rem', 
+                opacity: '0.15',
+                animation: 'float 3s ease-in-out infinite'
+              }}>
+                <i className="bi bi-shop"></i>
+              </div>
             </Col>
           </Row>
         </Container>
@@ -70,10 +88,18 @@ const HomePage = () => {
       <Container className="py-5">
         <Row className="g-4 mb-5">
           <Col md={4}>
-            <Card className="text-center h-100 border-0 shadow-sm">
-              <Card.Body>
-                <i className="bi bi-truck display-4 text-primary mb-3"></i>
-                <h5>Envío Rápido</h5>
+            <Card className="feature-card text-center h-100 border-0 shadow">
+              <Card.Body className="p-4">
+                <div style={{ 
+                  fontSize: '4rem',
+                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  marginBottom: '1rem'
+                }}>
+                  <i className="bi bi-truck"></i>
+                </div>
+                <h5 style={{ fontWeight: '600', marginBottom: '1rem' }}>Envío Rápido</h5>
                 <p className="text-muted">
                   Recibe tus productos en la puerta de tu casa en tiempo récord
                 </p>
@@ -81,10 +107,18 @@ const HomePage = () => {
             </Card>
           </Col>
           <Col md={4}>
-            <Card className="text-center h-100 border-0 shadow-sm">
-              <Card.Body>
-                <i className="bi bi-shield-check display-4 text-success mb-3"></i>
-                <h5>Compra Segura</h5>
+            <Card className="feature-card text-center h-100 border-0 shadow">
+              <Card.Body className="p-4">
+                <div style={{ 
+                  fontSize: '4rem',
+                  background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  marginBottom: '1rem'
+                }}>
+                  <i className="bi bi-shield-check"></i>
+                </div>
+                <h5 style={{ fontWeight: '600', marginBottom: '1rem' }}>Compra Segura</h5>
                 <p className="text-muted">
                   Tus datos están protegidos con la mejor tecnología
                 </p>
@@ -92,10 +126,18 @@ const HomePage = () => {
             </Card>
           </Col>
           <Col md={4}>
-            <Card className="text-center h-100 border-0 shadow-sm">
-              <Card.Body>
-                <i className="bi bi-headset display-4 text-info mb-3"></i>
-                <h5>Atención 24/7</h5>
+            <Card className="feature-card text-center h-100 border-0 shadow">
+              <Card.Body className="p-4">
+                <div style={{ 
+                  fontSize: '4rem',
+                  background: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  marginBottom: '1rem'
+                }}>
+                  <i className="bi bi-headset"></i>
+                </div>
+                <h5 style={{ fontWeight: '600', marginBottom: '1rem' }}>Atención 24/7</h5>
                 <p className="text-muted">
                   Estamos disponibles para ayudarte en todo momento
                 </p>
@@ -106,14 +148,19 @@ const HomePage = () => {
 
         {/* Productos Destacados */}
         <div className="mb-5">
-          <h2 className="text-center mb-4">Productos Destacados</h2>
+          <div className="text-center mb-5">
+            <h2 className="display-5 fw-bold mb-3">Productos Destacados</h2>
+            <p className="text-muted lead">Los productos más populares de nuestra tienda</p>
+          </div>
           {loading ? (
             <LoadingSpinner />
           ) : (
             <Row className="g-4">
               {productos.length > 0 ? (
-                productos.map((producto) => (
-                  <Col key={producto.id} md={6} lg={3}>
+                productos.map((producto, index) => (
+                  <Col key={producto.id} md={6} lg={3} style={{
+                    animation: `fadeIn 0.6s ease-out ${index * 0.1}s both`
+                  }}>
                     <ProductCard producto={producto} showActions={false} />
                   </Col>
                 ))
@@ -125,8 +172,13 @@ const HomePage = () => {
             </Row>
           )}
           
-          <div className="text-center mt-4">
-            <Link to="/catalogo" className="btn btn-primary btn-lg">
+          <div className="text-center mt-5">
+            <Link to="/catalogo" className="btn btn-primary btn-lg" style={{
+              borderRadius: '0.75rem',
+              padding: '0.875rem 2.5rem',
+              fontWeight: '600',
+              boxShadow: '0 10px 30px rgba(79, 70, 229, 0.3)'
+            }}>
               Ver Todos los Productos
               <i className="bi bi-arrow-right ms-2"></i>
             </Link>
@@ -135,13 +187,29 @@ const HomePage = () => {
 
         {/* CTA Section */}
         {!isAuthenticated && (
-          <Card className="bg-light">
-            <Card.Body className="text-center py-5">
-              <h3 className="mb-3">¿Listo para comenzar?</h3>
-              <p className="text-muted mb-4">
+          <Card className="border-0 shadow-lg" style={{ 
+            borderRadius: '1.5rem',
+            background: 'linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%)'
+          }}>
+            <Card.Body className="text-center py-5 px-4">
+              <div style={{ 
+                fontSize: '4rem',
+                marginBottom: '1.5rem',
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent'
+              }}>
+                <i className="bi bi-rocket-takeoff"></i>
+              </div>
+              <h3 className="mb-3 fw-bold">¿Listo para comenzar?</h3>
+              <p className="text-muted mb-4 lead">
                 Crea tu cuenta gratis y empieza a comprar hoy mismo
               </p>
-              <Link to="/register" className="btn btn-primary btn-lg">
+              <Link to="/register" className="btn btn-primary btn-lg" style={{
+                borderRadius: '0.75rem',
+                padding: '0.875rem 2.5rem',
+                fontWeight: '600'
+              }}>
                 <i className="bi bi-person-plus me-2"></i>
                 Crear Cuenta Gratis
               </Link>
@@ -149,6 +217,13 @@ const HomePage = () => {
           </Card>
         )}
       </Container>
+
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+        }
+      `}</style>
     </>
   );
 };
