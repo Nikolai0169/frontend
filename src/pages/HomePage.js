@@ -6,7 +6,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { Container, Row, Col, Card } from 'react-bootstrap';
+import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import catalogoService from '../services/catalogoService';
 import ProductCard from '../components/ProductCard';
@@ -49,25 +49,35 @@ const HomePage = () => {
                 Encuentra los mejores productos al mejor precio. Compra de forma segura y recibe en tu hogar.
               </p>
               <div className="d-flex gap-3 mb-3">
-                <Link to="/catalogo" className="btn btn-light btn-lg" style={{ 
-                  borderRadius: '0.75rem',
-                  padding: '0.875rem 2rem',
-                  fontWeight: '600',
-                  boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-                }}>
-                  <i className="bi bi-grid me-2"></i>
-                  Ver Catálogo
-                </Link>
-                {!isAuthenticated && (
-                  <Link to="/register" className="btn btn-outline-light btn-lg" style={{ 
+                <Button 
+                  variant="light" 
+                  size="lg" 
+                  onClick={() => navigate('/catalogo')}
+                  style={{ 
                     borderRadius: '0.75rem',
                     padding: '0.875rem 2rem',
                     fontWeight: '600',
-                    borderWidth: '2px'
-                  }}>
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
+                  }}
+                >
+                  <i className="bi bi-grid me-2"></i>
+                  Ver Catálogo
+                </Button>
+                {!isAuthenticated && (
+                  <Button 
+                    variant="outline-light" 
+                    size="lg"
+                    onClick={() => navigate('/register')}
+                    style={{ 
+                      borderRadius: '0.75rem',
+                      padding: '0.875rem 2rem',
+                      fontWeight: '600',
+                      borderWidth: '2px'
+                    }}
+                  >
                     <i className="bi bi-person-plus me-2"></i>
                     Registrarse
-                  </Link>
+                  </Button>
                 )}
               </div>
             </Col>
@@ -173,15 +183,20 @@ const HomePage = () => {
           )}
           
           <div className="text-center mt-5">
-            <Link to="/catalogo" className="btn btn-primary btn-lg" style={{
-              borderRadius: '0.75rem',
-              padding: '0.875rem 2.5rem',
-              fontWeight: '600',
-              boxShadow: '0 10px 30px rgba(79, 70, 229, 0.3)'
-            }}>
+            <Button 
+              variant="primary" 
+              size="lg"
+              onClick={() => navigate('/catalogo')}
+              style={{
+                borderRadius: '0.75rem',
+                padding: '0.875rem 2.5rem',
+                fontWeight: '600',
+                boxShadow: '0 10px 30px rgba(79, 70, 229, 0.3)'
+              }}
+            >
               Ver Todos los Productos
               <i className="bi bi-arrow-right ms-2"></i>
-            </Link>
+            </Button>
           </div>
         </div>
 
@@ -205,14 +220,19 @@ const HomePage = () => {
               <p className="text-muted mb-4 lead">
                 Crea tu cuenta gratis y empieza a comprar hoy mismo
               </p>
-              <Link to="/register" className="btn btn-primary btn-lg" style={{
-                borderRadius: '0.75rem',
-                padding: '0.875rem 2.5rem',
-                fontWeight: '600'
-              }}>
+              <Button 
+                variant="primary" 
+                size="lg"
+                onClick={() => navigate('/register')}
+                style={{
+                  borderRadius: '0.75rem',
+                  padding: '0.875rem 2.5rem',
+                  fontWeight: '600'
+                }}
+              >
                 <i className="bi bi-person-plus me-2"></i>
                 Crear Cuenta Gratis
-              </Link>
+              </Button>
             </Card.Body>
           </Card>
         )}
