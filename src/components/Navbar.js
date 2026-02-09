@@ -20,11 +20,19 @@ const NavigationBar = memo(() => {
   }, [logout, navigate]);
 
   return (
-    <Navbar bg="dark" variant="dark" expand="lg" sticky="top">
+    <Navbar bg="light" variant="light" expand="lg" sticky="top" className="shadow-sm">
       <Container>
-        <Navbar.Brand as={Link} to="/">
-          <i className="bi bi-shop me-2"></i>
-          E-Commerce
+        <Navbar.Brand as={Link} to="/" style={{ fontWeight: '700', fontSize: '1.25rem' }}>
+          <i className="bi bi-shop me-2" style={{
+            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent'
+          }}></i>
+          <span style={{
+            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent'
+          }}>E-Commerce</span>
         </Navbar.Brand>
         
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
