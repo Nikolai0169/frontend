@@ -96,7 +96,15 @@ const CheckoutPage = () => {
 
       if (response.success) {
         // Redirigir a la página de confirmación con el ID del pedido
-        navigate(`/pedido-confirmado/${response.data.pedido.id}`);
+        const pedidoId = response.data?.pedido?.id || response.pedido?.id;
+        if (pedidoId) {
+          navigate(`/pedido-confirmado/${pedidoId}`);
+        } else {
+          setMensaje({ 
+            tipo: 'danger', 
+            texto: 'Error: No se pudo obtener el ID del pedido' 
+          });
+        }
       } else {
         setMensaje({ 
           tipo: 'danger', 

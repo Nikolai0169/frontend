@@ -41,7 +41,7 @@ const pedidoService = {
   getPedidoById: async (id) => {
     try {
       const response = await api.get(`/cliente/pedidos/${id}`);
-      return response.data.data?.pedido || response.data.pedido || response.data;
+      return response.data;
     } catch (error) {
       throw error.response?.data || { success: false, message: 'Error de conexión' };
     }

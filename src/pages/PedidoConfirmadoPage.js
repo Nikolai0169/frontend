@@ -32,14 +32,14 @@ const PedidoConfirmadoPage = () => {
     setLoading(true);
     try {
       const response = await pedidoService.getPedidoById(id);
-      if (response.success) {
-        setPedido(response.data);
+      if (response.success && response.data) {
+        setPedido(response.data.pedido || response.data);
       } else {
         setMensaje({ tipo: 'danger', texto: response.message || 'Error al cargar el pedido' });
       }
     } catch (error) {
       console.error('Error al cargar pedido:', error);
-      setMensaje({ tipo: 'danger', texto: 'Error al cargar el pedido' });
+      setMensaje({ tipo: 'danger', texto: error.message || 'Error al cargar el pedido' });
     } finally {
       setLoading(false);
     }
